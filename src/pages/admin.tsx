@@ -10,7 +10,7 @@ import { SEO_REGIONS } from '../lib/constants'
 // ============================================================
 export const AdminLoginPage = ({ error }: { error?: string }) => {
   return (
-    <Layout title="관리자 로그인" noindex hideFooter hideFloatingCta>
+    <Layout title="관리자 로그인" noindex noTracking hideFooter hideFloatingCta>
       <section class="auth-section" style="min-height:100vh;">
         <div class="auth-card" style="max-width:440px;">
           <div class="auth-head">
@@ -39,7 +39,7 @@ export const AdminLoginPage = ({ error }: { error?: string }) => {
 // ============================================================
 const AdminShell = ({ active, children, title }: { active: string; children: any; title: string }) => {
   return (
-    <Layout title={`[관리자] ${title}`} noindex hideFooter hideFloatingCta>
+    <Layout title={`[관리자] ${title}`} noindex noTracking hideFooter hideFloatingCta>
       <section class="admin-shell">
         <aside class="admin-side">
           <div class="admin-brand">

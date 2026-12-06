@@ -15,6 +15,8 @@ export type HeadProps = {
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown> | null | undefined | false>
 
   noindex?: boolean
+  /** true 면 Microsoft Clarity(화면 녹화)를 넣지 않음 — 관리자 화면(/admin, /admin/*)용 (2026-12-06, 상담 내역 녹화 방지) */
+  noTracking?: boolean
   /** OG type: 'website' (default for index pages) | 'article' (for blog/BA/notice detail) */
   ogType?: 'website' | 'article'
   /** Article 전용 메타 (ogType='article'일 때만 사용) */
@@ -146,7 +148,7 @@ export const Head = (props: HeadProps) => {
       {/* GA4 */}
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-75WDFE71VL"></script>
       <script dangerouslySetInnerHTML={{ __html: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-75WDFE71VL',{anonymize_ip:true});" }} />
-      <script dangerouslySetInnerHTML={{ __html: '(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yc7uta5pvy");' }} />
+      {!props.noTracking && <script dangerouslySetInnerHTML={{ __html: '(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yc7uta5pvy");' }} />}
       <script defer src="https://pf-dashboard-2nt.pages.dev/beacon.js"></script>
     </>
   )

@@ -7,7 +7,7 @@ import { CLINIC, CORE_TREATMENTS } from '../lib/constants'
 
 export const NotFoundPage = ({ path }: { path?: string }) => {
   return (
-    <Layout title="페이지를 찾을 수 없습니다 (404)" noindex>
+    <Layout title="페이지를 찾을 수 없습니다 (404)" noindex noTracking={!!path && (path === '/admin' || path.startsWith('/admin/'))}>
       <section class="section" id="not-found" style="padding-top:160px; min-height:75vh;">
         <div class="container" style="max-width:760px; text-align:center;">
           <div class="page-eyebrow">404 NOT FOUND</div>

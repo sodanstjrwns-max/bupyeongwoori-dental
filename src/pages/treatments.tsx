@@ -5,6 +5,7 @@ import { TREATMENT_LIST, CORE_LIST, OTHER_LIST, getTreatment } from '../data/tre
 import { DOCTORS, getDoctor, doctorPhotoSrc } from '../data/doctors'
 import { breadcrumbSchema, faqSchema, serviceSchema, itemListSchema, medicalWebPageSchema } from '../lib/schema'
 import { CONTENT_DATES } from '../lib/content-dates'
+import { fitDescription } from '../lib/meta-fit'
 import { AREAS, TREATMENT_LOCAL } from '../data/areas'
 
 // =========================================================
@@ -232,7 +233,12 @@ export const TreatmentDetailPage = ({
     <Layout
       heroDark
       title={`${t.name} | ${t.tagline}`}
-      description={t.metaDescription}
+      description={fitDescription([
+        t.metaDescription,
+        doctors.length ? `담당 의료진: ${doctors.map((d) => `${d.name} ${d.title}`).join('·')}.` : null,
+        t.faqs.length ? `자주 묻는 질문 ${t.faqs.length}개도 함께 정리했습니다.` : null,
+        `${CLINIC.addressShort}.`,
+      ])}
       keywords={t.keywords}
       canonical={`https://${CLINIC.domain}/treatments/${t.slug}`}
       ogImage={OG_IMAGES.treatments}

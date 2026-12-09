@@ -4,6 +4,7 @@ import { breadcrumbSchema, itemListSchema } from '../lib/schema'
 import { CtaSection } from '../components/CtaSection'
 import { InlineCta } from '../components/InlineCta'
 import { autoLinkContent } from '../lib/auto-link'
+import { fitDescription, promoteBodyHeadings } from '../lib/meta-fit'
 
 type NoticeRow = {
   id: number
@@ -20,7 +21,7 @@ export const NoticesListPage = ({ notices }: { notices: NoticeRow[] }) => {
   const regular = notices.filter((n) => n.is_major === 0)
   return (
     <Layout
-      title="공지사항"
+      title="공지사항·병원 소식"
       description={`${CLINIC.name} 공지사항 — 진료 시간 변경, 연휴·휴진 안내, 신규 진료 도입, 의료 이벤트 등 환자분께 꼭 전해드려야 할 모든 소식을 한 곳에서 확인하세요.`}
       canonical={`https://${CLINIC.domain}/notices`}
       keywords="부평우리치과 공지사항, 부평치과 진료시간, 부평치과 연휴, 부평치과 이벤트"
@@ -56,7 +57,7 @@ export const NoticesListPage = ({ notices }: { notices: NoticeRow[] }) => {
                 <a href={`/notices/${n.id}`} class="notice-item major">
                   <span class="notice-badge">대공지</span>
                   <div class="notice-body">
-                    <h3>{n.title}</h3>
+                    <h2 class="h-as3">{n.title}</h2>
                     <div class="notice-meta">
                       <time>{new Date(n.published_at).toLocaleDateString('ko-KR')}</time>
                       <span class="dot-sep">·</span>
@@ -80,7 +81,7 @@ export const NoticesListPage = ({ notices }: { notices: NoticeRow[] }) => {
             {regular.length === 0 && major.length === 0 ? (
               <li class="empty-state">
                 <i class="fas fa-bullhorn" style="font-size:3rem; color:var(--ink-300);"></i>
-                <h3 style="margin-top:16px;">등록된 공지사항이 없습니다</h3>
+                <h2 class="h-as3" style="margin-top:16px;">등록된 공지사항이 없습니다</h2>
               </li>
             ) : (
               regular.map((n) => (
@@ -88,7 +89,7 @@ export const NoticesListPage = ({ notices }: { notices: NoticeRow[] }) => {
                   <a href={`/notices/${n.id}`} class="notice-item">
                     <div class="notice-num">{String(n.id).padStart(2, '0')}</div>
                     <div class="notice-body">
-                      <h3>{n.title}</h3>
+                      <h2 class="h-as3">{n.title}</h2>
                       <div class="notice-meta">
                         <time>{new Date(n.published_at).toLocaleDateString('ko-KR')}</time>
                         <span class="dot-sep">·</span>
@@ -120,9 +121,10 @@ export const NoticeDetailPage = ({ notice }: { notice: NoticeRow }) => {
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
+  // 설명문은 80~150자 (제목 + 본문 앞부분, 낱말 경계에서 자름)
   const autoDesc = plainText.length > 0
-    ? `${notice.title} — ${plainText.slice(0, 140)}${plainText.length > 140 ? '…' : ''}`
-    : `${notice.title} | ${CLINIC.name} 공지사항`
+    ? fitDescription([`${notice.title} — ${plainText}`, `${CLINIC.name} 공지사항.`])
+    : fitDescription([`${notice.title} | ${CLINIC.name} 공지사항.`, `${CLINIC.addressShort}, ${CLINIC.directions}`])
   const ogImage = notice.image_key ? `/media/${notice.image_key}` : OG_IMAGES.notices
   return (
     <Layout
@@ -186,7 +188,7 @@ export const NoticeDetailPage = ({ notice }: { notice: NoticeRow }) => {
           <div class="prose notice-content">
             {/* @ts-ignore */}
             {/* Phase 3-5: 자동 내부 링크 */}
-            <div dangerouslySetInnerHTML={{ __html: autoLinkContent(notice.content) }} />
+            <div dangerouslySetInnerHTML={{ __html: promoteBodyHeadings(autoLinkContent(notice.content)) }} />
           </div>
 
           <InlineCta

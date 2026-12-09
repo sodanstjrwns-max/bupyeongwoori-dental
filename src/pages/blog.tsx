@@ -53,7 +53,7 @@ export const BlogListPage = ({
   const categories = allCategories ?? (Array.from(new Set(posts.map((p) => p.category).filter(Boolean))) as string[])
   return (
     <Layout
-      title={`${category ? `${category} ` : ''}블로그${page > 1 ? ` (${page}쪽)` : ''}`}
+      title={`${category ? `${category} 블로그` : '블로그·진료 정보'}${page > 1 ? ` (${page}쪽)` : ''}`}
       description="부평우리치과의 진료 정보 아카이브. 임플란트·심미보철·교정·라미네이트 등 검색했을 때 충분한 답을 드릴 수 있도록, 치과 지식과 실제 케이스를 기록합니다."
       canonical={`https://${CLINIC.domain}/blog${page > 1 ? `?page=${page}` : ''}`}
       keywords="부평치과 블로그, 임플란트 정보, 치과 건강 정보, 부평우리치과 블로그"
@@ -91,7 +91,7 @@ export const BlogListPage = ({
           {posts.length === 0 ? (
             <div class="empty-state">
               <i class="fas fa-newspaper" style="font-size:3rem; color:var(--ink-300);"></i>
-              <h3 style="margin-top:16px;">아직 발행된 글이 없습니다</h3>
+              <h2 class="h-as3" style="margin-top:16px;">아직 발행된 글이 없습니다</h2>
             </div>
           ) : (
             <div class="blog-grid">
@@ -110,7 +110,7 @@ export const BlogListPage = ({
                     </div>
                     <div class="blog-body">
                       {p.category ? <span class="blog-cat">{p.category}</span> : null}
-                      <h3 class="blog-title">{p.title}</h3>
+                      <h2 class="blog-title h-as3">{p.title}</h2>
                       {p.excerpt ? <p class="blog-excerpt">{p.excerpt}</p> : null}
                       <div class="blog-meta">
                         <span>{author ? `${author.title} ${author.name}` : '부평우리치과'}</span>

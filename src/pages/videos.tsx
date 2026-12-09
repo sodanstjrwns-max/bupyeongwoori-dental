@@ -10,7 +10,7 @@ export const VideosPage = () => {
   return (
     <Layout
       title="유튜브 영상 | 원장이 직접 설명하는 치과 이야기"
-      description="부평우리치과 공식 유튜브 영상 모음 — 임플란트 관리, 사랑니, 잇몸 출혈, 치아 응급처치까지 의료진이 직접 설명합니다."
+      description={`부평우리치과 공식 유튜브 영상 모음 — 임플란트 관리, 사랑니, 잇몸 출혈, 치아 응급처치까지 의료진이 직접 설명합니다. 영상 ${YOUTUBE_VIDEOS.length}편을 한 곳에서 볼 수 있습니다.`}
       keywords="부평우리치과 유튜브, 부평치과 영상, 임플란트 영상, 치과 원장 설명"
       canonical={`${base}/videos`}
       ogImage={OG_IMAGES.default}
@@ -55,7 +55,7 @@ export const VideosPage = () => {
                   allowfullscreen
                 ></iframe>
               </div>
-              <p style="margin-top:14px; font-weight:700; font-size:1.1rem; color:var(--ink-900);">{featured.title}</p>
+              <h2 class="h-plain" style="margin:14px 0 1.2em; font-weight:700; font-size:1.1rem; color:var(--ink-900); text-wrap:pretty;">{featured.title}</h2>
             </div>
           ) : null}
 

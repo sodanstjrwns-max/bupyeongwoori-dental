@@ -40,7 +40,7 @@ export const Footer = ({ canonical }: { canonical?: string } = {}) => {
           </div>
 
           <div>
-            <h4>병원 안내</h4>
+            <div class="footer-h">병원 안내</div>
             <a href="/mission">병원미션</a>
             <a href="/doctors">의료진소개</a>
             <a href="/visit">오시는 길</a>
@@ -49,7 +49,7 @@ export const Footer = ({ canonical }: { canonical?: string } = {}) => {
           </div>
 
           <div>
-            <h4>진료과목</h4>
+            <div class="footer-h">진료과목</div>
             {CORE_TREATMENTS.map((t) => (
               <a href={`/treatments/${t.slug}`}>★ {t.name}</a>
             ))}
@@ -60,7 +60,7 @@ export const Footer = ({ canonical }: { canonical?: string } = {}) => {
           </div>
 
           <div>
-            <h4>고객센터</h4>
+            <div class="footer-h">고객센터</div>
             <a href="/before-after">비포애프터</a>
             <a href="/blog">블로그</a>
             <a href="/notices">공지사항</a>
@@ -71,9 +71,9 @@ export const Footer = ({ canonical }: { canonical?: string } = {}) => {
 
         {/* 지역별 진료 안내 — SEO 내부 링크 구조 */}
         <div style="margin-top:56px; padding-top:28px; border-top:1px solid rgba(255,255,255,0.08);">
-          <h4 style="color:rgba(255,255,255,0.9); font-size:0.9rem; margin-bottom:16px; letter-spacing:0.05em;">
+          <div class="footer-h" style="color:rgba(255,255,255,0.9); font-size:0.9rem; margin-bottom:16px; letter-spacing:0.05em;">
             <i class="fas fa-map-marker-alt" style="margin-right:6px;"></i> 지역별 진료 안내
-          </h4>
+          </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px 14px; font-size:0.82rem;">
             {AREAS.map((a) => (a.slug === 'bupyeong-gu' && onHub ? (
               <span style="color:rgba(255,255,255,0.55);">부평 치과</span>

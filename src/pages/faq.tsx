@@ -2,6 +2,7 @@ import { Layout } from '../components/Layout'
 import { CLINIC, OG_IMAGES } from '../lib/constants'
 import { TREATMENT_LIST } from '../data/treatments'
 import { breadcrumbSchema, faqSchema } from '../lib/schema'
+import { fitDescription } from '../lib/meta-fit'
 
 export const FaqAllPage = () => {
   // 모든 FAQ 통합
@@ -16,7 +17,10 @@ export const FaqAllPage = () => {
   return (
     <Layout
       title="자주 묻는 질문 (FAQ)"
-      description="부평우리치과의 모든 진료 FAQ — 임플란트·심미보철·교정·라미네이트 등 160+ 질문과 답변을 한 곳에서."
+      description={fitDescription([
+        '부평우리치과의 모든 진료 FAQ — 임플란트·심미보철·교정·라미네이트 등 160+ 질문과 답변을 한 곳에서.',
+        `${TREATMENT_LIST.map((t) => t.name).join('·')} 진료별로 나눠 정리했습니다.`,
+      ])}
       keywords="부평치과 FAQ, 임플란트 질문, 교정 FAQ, 부평우리치과 FAQ, 치과 자주 묻는 질문"
       canonical={`https://${CLINIC.domain}/faq`}
       ogImage={OG_IMAGES.faq}

@@ -3,6 +3,7 @@ import { CLINIC, OG_IMAGES } from '../lib/constants'
 import { DOCTORS, getDoctor, doctorPhotoSrc } from '../data/doctors'
 import { TREATMENT_LIST, getTreatment } from '../data/treatments'
 import { breadcrumbSchema, doctorSchema, doctorListSchema, profilePageSchema } from '../lib/schema'
+import { fitDescription } from '../lib/meta-fit'
 
 // =========================================================
 // 전체 의료진 페이지
@@ -12,7 +13,10 @@ export const DoctorsPage = () => {
     <Layout
       heroDark
       title="의료진 소개 | 대표원장과 각 분야 원장"
-      description="부평우리치과 의료진 — 통합치의학과 전문의 김재인 대표원장과 각 분야 원장이 함께 상담·진료합니다."
+      description={fitDescription([
+        '부평우리치과 의료진 — 통합치의학과 전문의 김재인 대표원장과 각 분야 원장이 함께 상담·진료합니다.',
+        `${DOCTORS.map((d) => `${d.name} ${d.title}`).join('·')}.`,
+      ])}
       canonical={`https://${CLINIC.domain}/doctors`}
       ogImage={OG_IMAGES.doctors}
       jsonLd={[
@@ -70,7 +74,7 @@ export const DoctorsPage = () => {
                   )}
                   <div class="meta">
                     <span class="role">{d.title}</span>
-                    <div class="name">{d.name}</div>
+                    <h2 class="name h-plain">{d.name}</h2>
                     <div class="tagline">{d.tagline}</div>
                   </div>
                 </a>
@@ -121,7 +125,13 @@ export const DoctorDetailPage = ({ slug, cases = [], isLoggedIn = false }: { slu
     <Layout
       heroDark
       title={`${d.title} ${d.name} | 의료진 소개`}
-      description={`${d.title} ${d.name} — ${d.tagline}. ${d.education[0] ?? CLINIC.name + ' 의료진'}.`}
+      description={fitDescription([
+        `${CLINIC.name} ${d.title} ${d.name} — ${d.tagline.replace(/[.\s]+$/, '')}.`,
+        d.education[0] ? `${d.education[0]}.` : null,
+        relatedTreatments.length ? `담당 진료: ${relatedTreatments.map((t) => t.name).join('·')}.` : null,
+        d.careers.length ? `${d.careers.slice(0, 2).join(', ')}.` : null,
+        `${CLINIC.addressShort}.`,
+      ])}
       canonical={`https://${CLINIC.domain}/doctors/${d.slug}`}
       ogImage={doctorPhotoSrc(d.photo) || OG_IMAGES.doctors}
       jsonLd={[

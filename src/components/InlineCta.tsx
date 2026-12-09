@@ -35,7 +35,7 @@ export const InlineCta = ({
           <i class="fas fa-comments"></i>
           <span>CONTACT</span>
         </div>
-        <h3 class="inline-cta-title">{title}</h3>
+        <div class="inline-cta-title">{title}</div>
         <p class="inline-cta-lead">{lead}</p>
       </div>
 

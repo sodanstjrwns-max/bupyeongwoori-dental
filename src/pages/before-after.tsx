@@ -135,7 +135,7 @@ export const BeforeAfterListPage = ({
           {cases.length === 0 ? (
             <div class="empty-state">
               <i class="fas fa-images" style="font-size:3rem; color:var(--ink-300);"></i>
-              <h3 style="margin-top:16px;">아직 등록된 케이스가 없습니다</h3>
+              <h2 class="h-as3" style="margin-top:16px;">아직 등록된 케이스가 없습니다</h2>
               <p>곧 풍부한 사례가 업데이트될 예정입니다.</p>
             </div>
           ) : (
@@ -170,7 +170,7 @@ export const BeforeAfterListPage = ({
                       <span class="ba-tag">{treatmentName(c.treatment_slug)}</span>
                       {c.treatment_period ? <span class="ba-tag ghost">{c.treatment_period}</span> : null}
                     </div>
-                    <h3 class="ba-title">{c.title}</h3>
+                    <h2 class="ba-title h-as3">{c.title}</h2>
                     {c.summary ? <p class="ba-summary">{c.summary}</p> : null}
                     <div class="ba-bottom">
                       <span>{c.age ? `${c.age}대${c.gender === 'M' ? ' 남성' : c.gender === 'F' ? ' 여성' : ''}` : ''}</span>

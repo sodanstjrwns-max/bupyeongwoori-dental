@@ -53,7 +53,7 @@ export const GlossaryListPage = ({
   return (
     <Layout
       title="치과 백과사전"
-      description={`치과 용어 ${GLOSSARY.length}개 이상을 한 곳에서 검색. 임플란트·교정·심미·예방 등 분야별로 정리된 치과 용어 사전.`}
+      description={`치과 용어 ${GLOSSARY.length}개 이상을 한 곳에서 검색. 임플란트·교정·심미·예방 등 분야별로 정리된 치과 용어 사전. ${CLINIC.name}(${CLINIC.addressShort}) 치과 백과사전.`}
       keywords="치과 백과사전, 치과 용어, 임플란트 용어, 교정 용어, 치과 용어 사전, 부평우리치과"
       canonical={`https://${CLINIC.domain}/glossary`}
       ogImage={OG_IMAGES.glossary}

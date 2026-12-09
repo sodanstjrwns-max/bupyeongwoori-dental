@@ -55,8 +55,12 @@ import { RETIRED_DOCTOR_SLUGS, DOCTORS, getDoctor } from './data/doctors'
 import { postDoctor, CLINIC_AUTHOR_SLUG } from './lib/authorship'
 import { fetchSiteStats, renderStatsPage, isValidStatsKey } from './lib/stats'
 import { isGoogleCrawler, isGoogleHiddenPath, GOOGLE_HIDE_HEADER_VALUE } from './lib/google-hide'
+import { installGoogleSitemap } from './lib/google-sitemap'
 
 const app = new Hono<{ Bindings: Bindings }>()
+
+// ===== 구글용 사이트맵 정리 (2026-12-09) — 구글 크롤러에는 가린 주소를 뺀 사이트맵, /sitemap-cleanup.xml 은 서치 콘솔 제출용. 설명은 lib/google-sitemap.ts =====
+installGoogleSitemap(app, { isCrawler: isGoogleCrawler, isHidden: isGoogleHiddenPath, hiddenSince: '2026-11-10' })
 
 // ============================================================
 // 구글 전용 검색 제외 — 맨 바깥 미들웨어 (설명·되돌리기: src/lib/google-hide.ts)

@@ -99,7 +99,8 @@ app.use('*', async (c, next) => {
   const url = new URL(c.req.url)
   const p = url.pathname
   if (p.length > 1 && p.endsWith('/')) {
-    const newPath = p.replace(/\/+$/, '') || '/'
+    // 앞의 // 도 하나로 — 그대로 두면 //다른주소/ 가 다른 사이트로 나간다
+    const newPath = '/' + p.replace(/^\/+|\/+$/g, '')
     return c.redirect(newPath + url.search, 301)
   }
   await next()

@@ -23,15 +23,15 @@ if (where[0] !== '--remote' && where[0] !== '--local') {
 const ITERATIONS = 100_000 // src/lib/auth.ts 의 PBKDF2_ITERATIONS 와 같은 값
 
 const d1 = (...args) =>
-  JSON.parse(
-    execFileSync('npx', ['wrangler', 'd1', 'execute', 'bupyeongwoori-production', ...where, '--json', '--yes', ...args], {
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'pipe'],
-    })
-  )
+  execFileSync('npx', ['wrangler', 'd1', 'execute', 'bupyeongwoori-production', ...where, '--json', '--yes', ...args], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  })
+// --remote --file 은 --json 이어도 진행 표시가 섞여 나오므로 조회(--command) 결과만 JSON 으로 읽는다
+const query = (sql) => JSON.parse(d1('--command', sql))[0].results
 const LEGACY = `length(password_hash) = 64 AND password_hash NOT GLOB '*[^0-9a-f]*'`
 
-const rows = d1('--command', `SELECT id, password_hash FROM users WHERE ${LEGACY}`)[0].results
+const rows = query(`SELECT id, password_hash FROM users WHERE ${LEGACY}`)
 console.log(`예전 형식 ${rows.length}명`)
 if (!apply || !rows.length) process.exit(0)
 
@@ -48,4 +48,4 @@ try {
 } finally {
   unlinkSync(file)
 }
-console.log(`전환 뒤 예전 형식 ${d1('--command', `SELECT COUNT(*) AS n FROM users WHERE ${LEGACY}`)[0].results[0].n}명`)
+console.log(`전환 뒤 예전 형식 ${query(`SELECT COUNT(*) AS n FROM users WHERE ${LEGACY}`)[0].n}명`)

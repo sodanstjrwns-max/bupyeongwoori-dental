@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS users (
   email TEXT UNIQUE NOT NULL,
   phone TEXT,
   name TEXT NOT NULL,
-  password_hash TEXT NOT NULL, -- sha256
+  password_hash TEXT NOT NULL, -- 형식은 src/lib/auth.ts 참고
   role TEXT NOT NULL DEFAULT 'member', -- 'member' | 'admin'
   agreed_privacy INTEGER NOT NULL DEFAULT 0, -- 개인정보 동의
   agreed_marketing INTEGER NOT NULL DEFAULT 0, -- 마케팅 동의

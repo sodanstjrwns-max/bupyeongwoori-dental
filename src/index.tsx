@@ -32,6 +32,9 @@ import {
 import {
   type Bindings,
   hashPassword,
+  verifyPassword,
+  sha256Hex,
+  timingSafeEqual,
   createSession,
   destroySession,
   getUserFromSession,
@@ -315,13 +318,23 @@ app.post('/api/auth/login', async (c) => {
     const password = String(form.get('password') ?? '')
     const next = String(form.get('redirect') ?? form.get('next') ?? '') || '/'
 
-    const hash = await hashPassword(password)
     const row = await c.env.DB.prepare(
-      `SELECT id, role FROM users WHERE email = ? AND password_hash = ? LIMIT 1`
-    ).bind(email, hash).first<{ id: number; role: string }>()
+      `SELECT id, password_hash FROM users WHERE email = ? LIMIT 1`
+    ).bind(email).first<{ id: number; password_hash: string }>()
+    const check = await verifyPassword(password, row?.password_hash)
 
-    if (!row) {
+    if (!row || !check.ok) {
       return c.json({ ok: false, error: '이메일 또는 비밀번호를 확인해 주세요.' }, 401)
+    }
+    if (check.outdated) {
+      // 예전 방식으로 저장된 값을 지금 형식으로 교체. 실패해도 로그인은 진행하고 다음 로그인 때 다시 시도한다.
+      try {
+        await c.env.DB.prepare(`UPDATE users SET password_hash = ? WHERE id = ? AND password_hash = ?`)
+          .bind(await hashPassword(password), row.id, row.password_hash)
+          .run()
+      } catch (e: any) {
+        console.error('password upgrade error:', e?.message || e)
+      }
     }
     await createSession(c, row.id)
     return c.json({ ok: true, redirect: next })
@@ -436,11 +449,10 @@ app.post('/mypage/password', async (c) => {
       return c.redirect('/mypage?error=' + encodeURIComponent('새 비밀번호 확인이 일치하지 않습니다.'))
     }
 
-    const currentHash = await hashPassword(current)
     const row = await c.env.DB.prepare(
-      `SELECT id FROM users WHERE id = ? AND password_hash = ? LIMIT 1`
-    ).bind(user.id, currentHash).first()
-    if (!row) {
+      `SELECT password_hash FROM users WHERE id = ? LIMIT 1`
+    ).bind(user.id).first<{ password_hash: string }>()
+    if (!(await verifyPassword(current, row?.password_hash)).ok) {
       return c.redirect('/mypage?error=' + encodeURIComponent('현재 비밀번호가 올바르지 않습니다.'))
     }
 
@@ -1638,19 +1650,9 @@ app.get('/admin/login', (c) => {
   return c.html(<AdminLoginPage error={error || undefined} />)
 })
 
-// 상수시간 문자열 비교 (타이밍 공격 방어)
-function timingSafeEqual(a: string, b: string): boolean {
-  if (a.length !== b.length) return false
-  let diff = 0
-  for (let i = 0; i < a.length; i++) {
-    diff |= a.charCodeAt(i) ^ b.charCodeAt(i)
-  }
-  return diff === 0
-}
-
 // 어드민 토큰 = SHA-256(ADMIN_PASSWORD + "|admin-cookie-v1")
 async function adminTokenFor(password: string): Promise<string> {
-  return await hashPassword(password + '|admin-cookie-v1')
+  return await sha256Hex(password + '|admin-cookie-v1')
 }
 
 // Admin login POST — 비밀번호 단일 입력
